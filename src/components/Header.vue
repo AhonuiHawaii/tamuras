@@ -1,37 +1,83 @@
 <template>
-  <v-app-bar class="header" color="primary" flat height="132">
-    <v-container class="d-flex align-center fill-height" max-width="1400">
-      <a class="header__logo" href="#/">
-        <v-img
-          alt="Tamura Super Market"
-          contain
-          height="120"
-          src="@/assets/Logo.png"
-          width="180"
-        />
-      </a>
-
+  <v-app-bar
+    color="primary"
+    extended
+    extension-height="72"
+    flat
+    height="48"
+  >
+    <!-- Top row (teal): never holds the logo -->
+    <v-container class="d-flex align-center fill-height w-100" fluid>
       <v-spacer />
 
-      <!-- Desktop navigation -->
-      <v-sheet v-if="!mobile" class="header__nav d-flex rounded" elevation="0" tile>
-        <v-btn
-          v-for="item in items"
-          :key="item.to"
-          :active="item.to === active"
-          class="header__link"
-          :color="item.to === active ? 'nav-active' : undefined"
-          :href="`#${item.to}`"
-          rounded="0"
-          :variant="item.to === active ? 'flat' : 'text'"
-        >
-          {{ item.title }}
-        </v-btn>
-      </v-sheet>
+      <v-menu location="bottom end">
+        <template #activator="{ props: menuProps }">
+          <v-btn
+            v-bind="menuProps"
+            class="text-none"
+            prepend-icon="mdi-clock-outline"
+            variant="text"
+          >
+            Store Hours
+          </v-btn>
+        </template>
 
-      <!-- Mobile navigation -->
-      <v-app-bar-nav-icon v-else color="white" @click="drawer = !drawer" />
+        <v-card min-width="300">
+          <v-card-title class="text-title-medium">Store Department Hours</v-card-title>
+
+          <v-list density="compact">
+            <template v-for="(section, i) in hours" :key="section.title">
+              <v-divider v-if="i > 0" />
+              <v-list-subheader class="text-primary">{{ section.title }}</v-list-subheader>
+
+              <v-list-item
+                v-for="line in section.lines"
+                :key="line.label"
+                :title="line.label"
+              >
+                <template #append>
+                  <span class="text-body-medium">{{ line.time }}</span>
+                </template>
+              </v-list-item>
+            </template>
+          </v-list>
+        </v-card>
+      </v-menu>
     </v-container>
+
+    <!-- Menu row (white): logo always, links on desktop only -->
+    <template #extension>
+      <v-sheet class="d-flex align-center px-4 w-100 h-100" rounded="0">
+        <a href="#/">
+          <v-img
+            alt="Tamura Super Market"
+            contain
+            height="64"
+            src="@/assets/Logo.png"
+            width="96"
+          />
+        </a>
+
+        <div v-if="!mobile" class="d-flex justify-center ga-6 flex-grow-1">
+          <v-btn
+            v-for="item in items"
+            :key="item.to"
+            :active="item.to === active"
+            class="text-none"
+            :color="item.to === active ? 'primary' : undefined"
+            :href="`#${item.to}`"
+            variant="text"
+          >
+            {{ item.title }}
+          </v-btn>
+        </div>
+
+        <template v-else>
+          <v-spacer />
+          <v-app-bar-nav-icon @click="drawer = !drawer" />
+        </template>
+      </v-sheet>
+    </template>
   </v-app-bar>
 
   <v-navigation-drawer v-if="mobile" v-model="drawer" location="right" temporary>
@@ -40,7 +86,7 @@
         v-for="item in items"
         :key="item.to"
         :active="item.to === active"
-        color="nav-active"
+        color="primary"
         :href="`#${item.to}`"
         :title="item.title"
         @click="drawer = false"
@@ -61,27 +107,41 @@
   const { mobile } = useDisplay()
   const drawer = ref(false)
 
+  // Hours from the current site's Contact page
+  const hours = [
+    {
+      title: 'Store',
+      lines: [{ label: 'Sunday-Saturday', time: '7am - 8pm' }],
+    },
+    {
+      title: 'Departments',
+      lines: [
+        { label: 'Deli Counter', time: '7am - 4pm' },
+        { label: 'Grill', time: '7am - 2pm' },
+        { label: 'Poke Department', time: '8am - 7pm' },
+        { label: 'Meat Phone Orders (Sun-Sat)', time: '7am - 12:30pm' },
+      ],
+    },
+    {
+      title: 'Check Cashing',
+      lines: [
+        { label: 'Sunday', time: 'CLOSED' },
+        { label: 'Monday', time: '12pm - 6pm' },
+        { label: 'Tuesday', time: '12pm - 6pm' },
+        { label: 'Wednesday', time: '8:30am - 6pm' },
+        { label: 'Thursday', time: '8:30am - 6pm' },
+        { label: 'Friday', time: '12pm - 6pm' },
+        { label: 'Saturday', time: '12pm - 6pm' },
+      ],
+    },
+  ]
+
   const items = [
     { title: 'Home', to: '/' },
     { title: 'About Us', to: '/about' },
-    { title: 'Savings/Rewards', to: '/savings' },
+    { title: 'Weekly Savings', to: '/savings' },
+    { title: 'Ohana Rewards', to: '/rewards' },
     { title: 'Deli/Catering', to: '/deli' },
     { title: 'Contact Us', to: '/contact' },
   ]
 </script>
-
-<style scoped>
-.header {
-  background-image: linear-gradient(to bottom, #5fc4c0, #3fb0ad);
-}
-.header__nav {
-  border-bottom: 1px solid #000;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
-}
-.header__link {
-  height: 76px !important;
-  min-width: 171px;
-  letter-spacing: normal;
-  text-transform: none;
-}
-</style>
