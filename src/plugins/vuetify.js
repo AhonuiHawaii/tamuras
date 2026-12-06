@@ -19,10 +19,13 @@ export default createVuetify({
       light: {
         dark: false,
         colors: {
-          'background': '#FFFFFF',
-          'surface': '#FFFFFF',
-          'primary': '#27A8A8',
-          'secondary': '#E2705A',
+          'primary': '#27A8A8', // Buttons and active navigation
+          'secondary': '#00554F', // Headings and emphasized text
+          'background': '#FAFAFA', // Page background
+          'surface': '#FFFFFF', // Cards and expansion panels
+          'surface-variant': '#F2F3F3', // Secondary content surfaces
+          'outline': '#DDE2E2', // Card borders and dividers
+          'on-surface': '#212121', // Body text
           'nav-active': '#5BA4B8',
         },
       },

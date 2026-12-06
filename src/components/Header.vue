@@ -2,7 +2,7 @@
   <v-app-bar
     color="primary"
     extended
-    extension-height="72"
+    extension-height="88"
     flat
     height="48"
   >
@@ -51,12 +51,20 @@
         <a href="#/">
           <v-img
             alt="Tamura Super Market"
+            class="my-n4"
             contain
-            height="64"
+            height="142"
             src="@/assets/Logo.png"
-            width="96"
+            width="198"
           />
         </a>
+
+        <div
+          v-if="!mobile"
+          class="text-title-medium font-italic font-weight-bold text-teal-darken-4 ms-2"
+        >
+          A family tradition of serving you.
+        </div>
 
         <div v-if="!mobile" class="d-flex justify-center ga-6 flex-grow-1">
           <template v-for="item in items" :key="item.to">

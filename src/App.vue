@@ -21,6 +21,7 @@
   import CateringDailySchedule from '@/views/catering/Catering-DailySchedule.vue'
   import CateringEvents from '@/views/catering/Catering-Events.vue'
   import CateringSpecialEvents from '@/views/catering/Catering-SpecielEvents.vue'
+  import Contact from '@/views/Contact.vue'
   import Home from '@/views/Home.vue'
   import WeeklyMain from '@/views/weekly/Weekly-Main.vue'
   import WeeklyRewards from '@/views/weekly/Weekly-Rewards.vue'
@@ -53,6 +54,7 @@
     '/deli/events': CateringEvents,
     '/deli/special-events': CateringSpecialEvents,
     '/deli/schedule': CateringDailySchedule,
+    '/contact': Contact,
   }
 
   const view = computed(() => views[path.value] ?? Home)

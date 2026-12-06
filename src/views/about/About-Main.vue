@@ -1,5 +1,5 @@
 <template>
-  <v-container class="py-8" max-width="1000">
+  <v-container class="py-8" max-width="1400">
     <v-img
       alt="Tamura Super Market"
       class="mx-auto mt-n6 mb-n4"
@@ -26,7 +26,7 @@
     <v-row>
       <v-col cols="12" md="5">
         <v-card class="h-100 pa-4" color="teal-lighten-5" rounded="xl" variant="flat">
-          <v-card-title class="text-title-large font-weight-bold text-teal-darken-4">
+          <v-card-title class="text-title-large font-weight-bold text-teal-darken-4 text-wrap">
             We Proudly Support
           </v-card-title>
 
@@ -35,16 +35,16 @@
               v-for="item in supports"
               :key="item"
               prepend-icon="mdi-check-circle-outline"
-              :title="item"
-              title-wrap
-            />
+            >
+              <v-list-item-title class="text-wrap">{{ item }}</v-list-item-title>
+            </v-list-item>
           </v-list>
         </v-card>
       </v-col>
 
       <v-col cols="12" md="7">
         <v-card class="h-100 pa-4" color="teal-lighten-5" rounded="xl" variant="flat">
-          <v-card-title class="text-title-large font-weight-bold text-teal-darken-4">
+          <v-card-title class="text-title-large font-weight-bold text-teal-darken-4 text-wrap">
             We Are a One-Stop Shop Supermarket That Provides
           </v-card-title>
 
@@ -53,9 +53,9 @@
               v-for="item in provides"
               :key="item"
               prepend-icon="mdi-check-circle-outline"
-              :title="item"
-              title-wrap
-            />
+            >
+              <v-list-item-title class="text-wrap">{{ item }}</v-list-item-title>
+            </v-list-item>
           </v-list>
         </v-card>
       </v-col>
