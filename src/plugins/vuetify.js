@@ -12,7 +12,20 @@ import 'vuetify/styles'
 
 // https://vuetifyjs.com/en/introduction/why-vuetify/#feature-guides
 export default createVuetify({
+  // Colors taken from the existing site (tamurasupermarket.com)
   theme: {
-    defaultTheme: 'system',
+    defaultTheme: 'light',
+    themes: {
+      light: {
+        dark: false,
+        colors: {
+          'background': '#FFFFFF',
+          'surface': '#FFFFFF',
+          'primary': '#27A8A8',
+          'secondary': '#E2705A',
+          'nav-active': '#5BA4B8',
+        },
+      },
+    },
   },
 })

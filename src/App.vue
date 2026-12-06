@@ -1,19 +1,17 @@
 <template>
   <v-app>
+    <Header active="/" />
+
     <v-main>
-      <HelloWorld />
+      <Home />
     </v-main>
 
-    <v-btn
-      class="ma-2"
-      icon="mdi-theme-light-dark"
-      location="top right"
-      position="absolute"
-      @click="$vuetify.theme.cycle()"
-    />
+    <Footer />
   </v-app>
 </template>
 
 <script setup>
-  import HelloWorld from '@/components/HelloWorld.vue'
+  import Footer from '@/components/Footer.vue'
+  import Header from '@/components/Header.vue'
+  import Home from '@/views/Home.vue'
 </script>
