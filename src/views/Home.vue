@@ -1,89 +1,132 @@
 <template>
-  <v-container class="py-6" max-width="800">
-    <div class="home">
-      <!-- Diamond photo collage (whole image) -->
-      <v-img
-        alt=""
-        aria-hidden="true"
-        height="100%"
-        src="@/assets/Home_Tile.png"
-        width="100%"
-      />
+  <v-sheet color="white" rounded="0">
+    <!-- Hero: collage background with centered card -->
+    <div
+      class="position-relative d-flex flex-column align-center justify-center px-4 py-8 hero"
+      :style="{ backgroundImage: `url('${collage}')` }"
+    >
+      <div class="position-relative text-center hero__content">
+        <!-- One single box: logo, heading, buttons and tagline -->
+        <v-card
+          border="primary thin"
+          class="hero__card pt-2 pb-5 px-4 px-md-8"
+          color="white"
+          rounded="xl"
+        >
+          <!-- Logo with accent lines beside it -->
+          <div class="d-flex align-center ga-4 mt-n6 mb-n6">
+            <v-divider color="primary" thickness="2" />
 
-      <!-- Center panel -->
-      <v-card class="home__panel" color="white" variant="flat">
-        <h1 class="home__title text-center text-headline-large text-md-display-medium font-weight-bold py-4 px-2">
-          Tamura Super Market
-        </h1>
-
-        <v-row class="ma-0" no-gutters>
-          <v-col cols="4">
-            <v-btn
-              block
-              class="home__cta"
-              color="secondary"
-              href="#/weekly/rewards"
-              rounded="0"
-              variant="flat"
-            >
+            <h1 class="ma-0 flex-shrink-0">
               <v-img
-                alt="Tamura Ohana Rewards"
-                height="100%"
+                alt="Tamura Super Market"
+                contain
+                height="180"
                 src="@/assets/Logo.png"
-                width="100%"
+                width="320"
               />
-            </v-btn>
-          </v-col>
+            </h1>
 
-          <v-col class="d-flex align-center justify-center text-center pa-2" cols="4">
-            <span class="text-label-large text-md-title-medium">
-              A family tradition of serving you
-            </span>
-          </v-col>
+            <v-divider color="primary" thickness="2" />
+          </div>
 
-          <v-col cols="4">
+          <div class="d-flex flex-wrap justify-center ga-3 my-5">
             <v-btn
-              block
-              class="home__cta"
               color="primary"
-              href="#/weekly"
-              rounded="0"
+              href="#/savings"
+              prepend-icon="mdi-tag-outline"
+              rounded="pill"
+              size="large"
               variant="flat"
             >
-              Current Ad &gt;
+              View Weekly Savings
             </v-btn>
-          </v-col>
-        </v-row>
-      </v-card>
+
+            <v-btn
+              color="primary"
+              href="#/rewards"
+              prepend-icon="mdi-account-group-outline"
+              rounded="pill"
+              size="large"
+              variant="outlined"
+            >
+              Join Ohana Rewards
+            </v-btn>
+          </div>
+
+          <div class="d-flex align-center justify-center ga-3">
+            <v-divider class="d-none d-sm-flex" color="primary" thickness="2" />
+
+            <div class="text-title-medium font-italic font-weight-bold text-center text-sm-no-wrap text-teal-darken-4 flex-shrink-0">
+              A family tradition of serving you.
+            </div>
+
+            <v-divider class="d-none d-sm-flex" color="primary" thickness="2" />
+          </div>
+        </v-card>
+      </div>
     </div>
-  </v-container>
+
+    <!-- Quick links -->
+    <v-container class="py-4" max-width="1200">
+      <v-row dense>
+        <v-col
+          v-for="link in quickLinks"
+          :key="link.title"
+          cols="12"
+          md="3"
+          sm="6"
+        >
+          <v-card class="h-100" :href="link.href" rounded="lg" variant="flat">
+            <v-list-item
+              class="py-3"
+              :subtitle="link.subtitle"
+              :title="link.title"
+            >
+              <template #prepend>
+                <v-avatar
+                  color="primary"
+                  :icon="link.icon"
+                  rounded="lg"
+                  size="52"
+                  variant="tonal"
+                />
+              </template>
+
+              <template #append>
+                <v-icon icon="mdi-chevron-right" />
+              </template>
+            </v-list-item>
+          </v-card>
+        </v-col>
+      </v-row>
+    </v-container>
+  </v-sheet>
 </template>
 
+<script setup>
+  import collage from '@/assets/Home - Tile - 1440p.png'
+
+  const quickLinks = [
+    { title: 'Weekly Savings', subtitle: 'This Week\'s Specials', icon: 'mdi-cart-outline', href: '#/savings' },
+    { title: 'Ohana Rewards', subtitle: 'Shop • Earn • Save', icon: 'mdi-account-group-outline', href: '#/rewards' },
+    { title: 'Deli/Catering', subtitle: 'Fresh Made Daily', icon: 'mdi-silverware-fork-knife', href: '#/deli' },
+    { title: 'Contact Us', subtitle: 'Questions & Orders', icon: 'mdi-phone-outline', href: '#/contact' },
+  ]
+</script>
+
 <style scoped>
-.home {
-  position: relative;
+.hero {
+  min-height: 600px;
+  overflow: hidden;
+  background-color: #fff;
+  /* One collage at the full width of the page (no tiling); the hero shows a horizontal band of it */
+  background-repeat: no-repeat;
+  background-position: center 30%;
+  background-size: 100% auto;
+}
+.hero__content {
   width: 100%;
-  aspect-ratio: 1151 / 1366;
-}
-/* The collage fills the top ~84% of the image, so center the panel there */
-.home__panel {
-  position: absolute;
-  top: 42%;
-  left: 50%;
-  width: 74%;
-  transform: translate(-50%, -50%);
-  background: rgba(255, 255, 255, 0.85) !important;
-  border: 2px solid #000;
-}
-.home__title {
-  font-family: Georgia, 'Times New Roman', serif;
-  line-height: 1.2;
-}
-.home__cta {
-  height: 100% !important;
-  min-height: 72px;
-  border: 2px solid #000;
-  letter-spacing: normal;
-  text-transform: uppercase;
+  max-width: 760px;
 }
 </style>
