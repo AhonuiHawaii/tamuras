@@ -59,17 +59,45 @@
         </a>
 
         <div v-if="!mobile" class="d-flex justify-center ga-6 flex-grow-1">
-          <v-btn
-            v-for="item in items"
-            :key="item.to"
-            :active="item.to === active"
-            class="text-none"
-            :color="item.to === active ? 'primary' : undefined"
-            :href="`#${item.to}`"
-            variant="text"
-          >
-            {{ item.title }}
-          </v-btn>
+          <template v-for="item in items" :key="item.to">
+            <v-menu v-if="item.children" open-on-hover>
+              <template #activator="{ props: menuProps }">
+                <v-btn
+                  v-bind="menuProps"
+                  :active="isActive(item)"
+                  append-icon="mdi-chevron-down"
+                  class="text-none"
+                  :color="isActive(item) ? 'primary' : undefined"
+                  :href="`#${item.to}`"
+                  variant="text"
+                >
+                  {{ item.title }}
+                </v-btn>
+              </template>
+
+              <v-list elevation="1">
+                <v-list-item
+                  v-for="child in item.children"
+                  :key="child.to"
+                  :active="child.to === active"
+                  color="primary"
+                  :href="`#${child.to}`"
+                  :title="child.title"
+                />
+              </v-list>
+            </v-menu>
+
+            <v-btn
+              v-else
+              :active="isActive(item)"
+              class="text-none"
+              :color="isActive(item) ? 'primary' : undefined"
+              :href="`#${item.to}`"
+              variant="text"
+            >
+              {{ item.title }}
+            </v-btn>
+          </template>
         </div>
 
         <template v-else>
@@ -82,15 +110,26 @@
 
   <v-navigation-drawer v-if="mobile" v-model="drawer" location="right" temporary>
     <v-list nav>
-      <v-list-item
-        v-for="item in items"
-        :key="item.to"
-        :active="item.to === active"
-        color="primary"
-        :href="`#${item.to}`"
-        :title="item.title"
-        @click="drawer = false"
-      />
+      <template v-for="item in items" :key="item.to">
+        <v-list-item
+          :active="item.to === active"
+          color="primary"
+          :href="`#${item.to}`"
+          :title="item.title"
+          @click="drawer = false"
+        />
+
+        <v-list-item
+          v-for="child in item.children"
+          :key="child.to"
+          :active="child.to === active"
+          class="ps-8"
+          color="primary"
+          :href="`#${child.to}`"
+          :title="child.title"
+          @click="drawer = false"
+        />
+      </template>
     </v-list>
   </v-navigation-drawer>
 </template>
@@ -99,10 +138,15 @@
   import { ref } from 'vue'
   import { useDisplay } from 'vuetify'
 
-  defineProps({
+  const props = defineProps({
     // Route path of the current page, e.g. '/about'
     active: { type: String, default: '/' },
   })
+
+  // A parent item is active on its own page and on any of its sub-pages
+  function isActive (item) {
+    return item.to === props.active || (item.children?.some(child => child.to === props.active) ?? false)
+  }
 
   const { mobile } = useDisplay()
   const drawer = ref(false)
@@ -138,7 +182,14 @@
 
   const items = [
     { title: 'Home', to: '/' },
-    { title: 'About Us', to: '/about' },
+    {
+      title: 'About Us',
+      to: '/about',
+      children: [
+        { title: 'Store Policies', to: '/about/policies' },
+        { title: 'Careers', to: '/about/careers' },
+      ],
+    },
     { title: 'Weekly Savings', to: '/savings' },
     { title: 'Ohana Rewards', to: '/rewards' },
     { title: 'Deli/Catering', to: '/deli' },
