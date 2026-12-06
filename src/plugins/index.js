@@ -1,17 +1,14 @@
-import { createPinia } from 'pinia';
+import { createPinia } from 'pinia'
 /**
- * plugins/index.ts
+ * plugins/index.js
  *
- * Automatically included in `./src/main.ts`
+ * Automatically included in `./src/main.js`
  */
-
-// Types
-import type { App } from 'vue'
 
 // Plugins
 import vuetify from './vuetify'
 
-export function registerPlugins (app: App) {
- app.use(vuetify)
- app.use(createPinia());
+export function registerPlugins (app) {
+  app.use(vuetify)
+  app.use(createPinia())
 }
