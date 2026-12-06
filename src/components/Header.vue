@@ -192,7 +192,16 @@
     },
     { title: 'Weekly Savings', to: '/savings' },
     { title: 'Ohana Rewards', to: '/rewards' },
-    { title: 'Deli/Catering', to: '/deli' },
+    {
+      title: 'Deli/Catering',
+      to: '/deli',
+      children: [
+        { title: 'Bento Menu', to: '/deli/bento' },
+        { title: 'Event Catering Menu', to: '/deli/events' },
+        { title: 'Special Events Menus', to: '/deli/special-events' },
+        { title: 'Daily Deli Schedule', to: '/deli/schedule' },
+      ],
+    },
     { title: 'Contact Us', to: '/contact' },
   ]
 </script>

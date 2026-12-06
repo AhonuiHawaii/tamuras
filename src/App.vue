@@ -17,7 +17,13 @@
   import AboutCareers from '@/views/about/About-Careers.vue'
   import AboutMain from '@/views/about/About-Main.vue'
   import AboutPolicies from '@/views/about/About-Policies.vue'
+  import CateringBento from '@/views/catering/Catering-Bento.vue'
+  import CateringDailySchedule from '@/views/catering/Catering-DailySchedule.vue'
+  import CateringEvents from '@/views/catering/Catering-Events.vue'
+  import CateringSpecialEvents from '@/views/catering/Catering-SpecielEvents.vue'
   import Home from '@/views/Home.vue'
+  import WeeklyMain from '@/views/weekly/Weekly-Main.vue'
+  import WeeklyRewards from '@/views/weekly/Weekly-Rewards.vue'
 
   // Current page, taken from the URL hash (e.g. "#/about" -> "/about")
   const path = ref('/')
@@ -41,6 +47,12 @@
     '/about': AboutMain,
     '/about/careers': AboutCareers,
     '/about/policies': AboutPolicies,
+    '/savings': WeeklyMain,
+    '/rewards': WeeklyRewards,
+    '/deli/bento': CateringBento,
+    '/deli/events': CateringEvents,
+    '/deli/special-events': CateringSpecialEvents,
+    '/deli/schedule': CateringDailySchedule,
   }
 
   const view = computed(() => views[path.value] ?? Home)
