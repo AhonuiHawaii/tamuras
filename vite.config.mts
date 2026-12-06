@@ -6,6 +6,8 @@ import Vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  // GitHub Pages serves this project from /tamuras/
+  base: '/tamuras/',
   plugins: [
     Vue({
       template: { transformAssetUrls },
