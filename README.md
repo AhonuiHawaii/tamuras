@@ -59,5 +59,4 @@ Not built yet: the main Deli/Catering page (`Carering-Main.vue` is empty). `#/de
 - **Weekly ad:** to update it, replace the three images in `src/assets/` and change the dates at the top of `Weekly-Main.vue`.
 - **Yelp rating:** the star count and the "171 reviews" on Home are typed in by hand (`yelp` at the top of `Home.vue`).
 - **Contact form:** with no server, Submit opens the visitor's email app with the message filled in.
-- **Still pointing at the current site:** the PDF downloads (ad, catering menus, application) are links to tamurasupermarket.com. They will break if the old site goes away, so add the PDFs to this project when you can.
 - **Third-party content:** the Google map on Contact and the AppCard coupons popup on Rewards are embedded from their own sites.
