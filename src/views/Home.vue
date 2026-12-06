@@ -10,7 +10,7 @@
         <v-card
           border="primary thin"
           class="hero__card pt-2 pb-5 px-4 px-md-8"
-          color="white"
+          color="rgba(255, 255, 255, 0.9)"
           rounded="xl"
         >
           <!-- Logo with accent lines beside it -->
