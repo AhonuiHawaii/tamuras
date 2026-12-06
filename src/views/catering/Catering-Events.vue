@@ -36,7 +36,13 @@
     <v-row>
       <!-- Main entree -->
       <v-col cols="12" md="6">
-        <v-card class="h-100 pa-4" color="teal-lighten-5" rounded="xl" variant="flat">
+        <v-card
+          border="primary thin"
+          class="h-100 pa-4 border-opacity-100"
+          color="surface-variant"
+          rounded="xl"
+          variant="flat"
+        >
           <v-card-title class="text-title-large font-weight-bold text-teal-darken-4">
             Main Entree: Choice of Any (2)
           </v-card-title>
@@ -65,7 +71,13 @@
             :key="section.title"
             cols="12"
           >
-            <v-card class="pa-4" color="teal-lighten-5" rounded="xl" variant="flat">
+            <v-card
+              border="primary thin"
+              class="pa-4 border-opacity-100"
+              color="surface-variant"
+              rounded="xl"
+              variant="flat"
+            >
               <v-card-title class="text-title-large font-weight-bold text-teal-darken-4">
                 {{ section.title }}
               </v-card-title>
@@ -90,7 +102,13 @@
 
       <!-- Pricing -->
       <v-col cols="12" md="6">
-        <v-card class="h-100 pa-4" color="teal-lighten-5" rounded="xl" variant="flat">
+        <v-card
+          border="primary thin"
+          class="h-100 pa-4 border-opacity-100"
+          color="surface-variant"
+          rounded="xl"
+          variant="flat"
+        >
           <v-card-title class="text-title-large font-weight-bold text-teal-darken-4">
             Pricing Are As Follows
           </v-card-title>
@@ -109,7 +127,13 @@
 
       <!-- Additional payments -->
       <v-col cols="12" md="6">
-        <v-card class="h-100 pa-4" color="teal-lighten-5" rounded="xl" variant="flat">
+        <v-card
+          border="primary thin"
+          class="h-100 pa-4 border-opacity-100"
+          color="surface-variant"
+          rounded="xl"
+          variant="flat"
+        >
           <v-card-title class="text-title-large font-weight-bold text-teal-darken-4">
             Additional Payments
           </v-card-title>

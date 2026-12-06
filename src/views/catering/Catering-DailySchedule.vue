@@ -38,8 +38,9 @@
         <v-card
           v-for="day in days"
           :key="day.name"
-          class="mb-4 pa-2 text-center"
-          color="teal-lighten-5"
+          border="primary thin"
+          class="mb-4 pa-2 text-center border-opacity-100"
+          color="surface-variant"
           rounded="xl"
           variant="flat"
         >
@@ -79,7 +80,13 @@
         cols="12"
         sm="6"
       >
-        <v-card class="h-100 pa-2" color="teal-lighten-5" rounded="xl" variant="flat">
+        <v-card
+          border="primary thin"
+          class="h-100 pa-2 border-opacity-100"
+          color="surface-variant"
+          rounded="xl"
+          variant="flat"
+        >
           <v-card-title class="text-title-medium font-weight-bold text-teal-darken-4">
             {{ plate.title }}
           </v-card-title>

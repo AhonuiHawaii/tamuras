@@ -20,7 +20,13 @@
         cols="12"
         sm="6"
       >
-        <v-card class="h-100 pb-2" color="teal-lighten-5" rounded="xl" variant="flat">
+        <v-card
+          border="primary thin"
+          class="h-100 pb-2 border-opacity-100"
+          color="surface-variant"
+          rounded="xl"
+          variant="flat"
+        >
           <v-img
             :alt="bento.title"
             border="primary thin"
@@ -48,8 +54,9 @@
 
       <v-col cols="12" sm="6">
         <v-card
-          class="h-100 pa-4 d-flex flex-column justify-center"
-          color="teal-lighten-5"
+          border="primary thin"
+          class="h-100 pa-4 d-flex flex-column justify-center border-opacity-100"
+          color="surface-variant"
           rounded="xl"
           variant="flat"
         >

@@ -21,7 +21,13 @@
     <v-row>
       <!-- Visit -->
       <v-col cols="12" md="6">
-        <v-card class="h-100 pa-4" color="teal-lighten-5" rounded="xl" variant="flat">
+        <v-card
+          border="primary thin"
+          class="h-100 pa-4 border-opacity-100"
+          color="surface-variant"
+          rounded="xl"
+          variant="flat"
+        >
           <v-card-title class="text-title-large font-weight-bold text-teal-darken-4">
             Visit
           </v-card-title>
@@ -70,7 +76,13 @@
 
       <!-- Contact details and form -->
       <v-col cols="12">
-        <v-card class="pa-4 pa-md-6" color="teal-lighten-5" rounded="xl" variant="flat">
+        <v-card
+          border="primary thin"
+          class="pa-4 pa-md-6 border-opacity-100"
+          color="surface-variant"
+          rounded="xl"
+          variant="flat"
+        >
           <v-card-title class="text-title-large font-weight-bold text-teal-darken-4">
             Contact Us
           </v-card-title>
@@ -92,7 +104,13 @@
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                <v-icon color="primary" :icon="link.icon" size="36" />
+                <v-icon v-if="link.icon" color="primary" :icon="link.icon" size="36" />
+                <!-- Yelp has no icon in MDI, so the logo file is drawn as a teal shape -->
+                <span
+                  v-else
+                  class="contact__logo"
+                  :style="{ maskImage: `url('${link.image}')` }"
+                />
               </a>
             </div>
           </v-card-text>
@@ -156,6 +174,7 @@
 
 <script setup>
   import { reactive } from 'vue'
+  import yelpLogo from '@/assets/yelp_sm_logo.png'
 
   const mapUrl = 'https://www.google.com/maps?q=86-032+Farrington+Hwy,+Waianae,+HI+96792&output=embed'
   const contactEmail = 'customer@tamurasupermarket.com'
@@ -163,7 +182,7 @@
   const socials = [
     { title: 'Facebook', icon: 'mdi-facebook', href: 'https://www.facebook.com/TamuraSuperMarket' },
     { title: 'Instagram', icon: 'mdi-instagram', href: 'https://www.instagram.com/tamurasupermarket/' },
-    { title: 'Yelp', icon: 'mdi-star-circle', href: 'https://www.yelp.com/biz/tamura-super-market-waianae-2' },
+    { title: 'Yelp', image: yelpLogo, href: 'https://www.yelp.com/biz/tamura-super-market-waianae-2' },
   ]
 
   // Hours from the current site's Contact page
@@ -220,6 +239,15 @@
 </script>
 
 <style scoped>
+.contact__logo {
+  display: block;
+  width: 32px;
+  height: 36px;
+  background-color: rgb(var(--v-theme-primary));
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
 .contact__map {
   display: block;
   width: 100%;

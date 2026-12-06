@@ -25,7 +25,13 @@
 
     <v-row>
       <v-col cols="12" md="5">
-        <v-card class="h-100 pa-4" color="teal-lighten-5" rounded="xl" variant="flat">
+        <v-card
+          border="primary thin"
+          class="h-100 pa-4 border-opacity-100"
+          color="surface-variant"
+          rounded="xl"
+          variant="flat"
+        >
           <v-card-title class="text-title-large font-weight-bold text-teal-darken-4 text-wrap">
             We Proudly Support
           </v-card-title>
@@ -43,7 +49,13 @@
       </v-col>
 
       <v-col cols="12" md="7">
-        <v-card class="h-100 pa-4" color="teal-lighten-5" rounded="xl" variant="flat">
+        <v-card
+          border="primary thin"
+          class="h-100 pa-4 border-opacity-100"
+          color="surface-variant"
+          rounded="xl"
+          variant="flat"
+        >
           <v-card-title class="text-title-large font-weight-bold text-teal-darken-4 text-wrap">
             We Are a One-Stop Shop Supermarket That Provides
           </v-card-title>

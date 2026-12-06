@@ -25,7 +25,13 @@
         cols="12"
         md="6"
       >
-        <v-card class="h-100 pa-4 d-flex flex-column" color="teal-lighten-5" rounded="xl" variant="flat">
+        <v-card
+          border="primary thin"
+          class="h-100 pa-4 d-flex flex-column border-opacity-100"
+          color="surface-variant"
+          rounded="xl"
+          variant="flat"
+        >
           <v-card-title class="text-title-large font-weight-bold text-teal-darken-4">
             {{ menu.title }}
           </v-card-title>

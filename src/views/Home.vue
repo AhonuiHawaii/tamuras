@@ -68,21 +68,77 @@
     </div>
 
     <!-- Quick links -->
-    <v-container class="py-4" max-width="1200">
+    <v-container class="py-4" max-width="1800">
       <v-row dense>
         <v-col
           v-for="link in quickLinks"
           :key="link.title"
           cols="12"
-          md="3"
+          :md="link.yelp ? 'auto' : true"
           sm="6"
         >
-          <v-card class="h-100" :href="link.href" rounded="lg" variant="flat">
-            <v-list-item
-              class="py-3"
-              :subtitle="link.subtitle"
-              :title="link.title"
-            >
+          <!-- Yelp rating: stars and a link, no third-party script -->
+          <v-card
+            v-if="link.yelp"
+            class="h-100"
+            :href="yelp.href"
+            rel="noopener noreferrer"
+            rounded="lg"
+            target="_blank"
+            variant="flat"
+          >
+            <v-list-item class="py-3">
+              <template #prepend>
+                <v-avatar
+                  color="primary"
+                  rounded="lg"
+                  size="52"
+                  variant="tonal"
+                >
+                  <!-- Small Yelp logo drawn as a teal shape, like the other tile icons -->
+                  <span
+                    aria-label="Yelp"
+                    class="home__yelp"
+                    role="img"
+                    :style="{ maskImage: `url('${yelpSmLogo}')` }"
+                  />
+                </v-avatar>
+              </template>
+
+              <v-rating
+                class="ms-n1"
+                color="primary"
+                density="compact"
+                :model-value="yelp.rating"
+                readonly
+                size="small"
+              />
+
+              <div class="d-flex flex-nowrap align-center ga-1 text-no-wrap text-body-medium">
+                {{ yelp.reviews }} reviews on
+                <v-img
+                  alt="Yelp"
+                  class="flex-grow-0 mb-1"
+                  height="18"
+                  :src="yelpLogo"
+                  width="47"
+                />
+              </div>
+
+              <template #append>
+                <v-icon icon="mdi-chevron-right" />
+              </template>
+            </v-list-item>
+          </v-card>
+
+          <v-card
+            v-else
+            class="h-100"
+            :href="link.href"
+            rounded="lg"
+            variant="flat"
+          >
+            <v-list-item class="py-3">
               <template #prepend>
                 <v-avatar
                   color="primary"
@@ -92,6 +148,9 @@
                   variant="tonal"
                 />
               </template>
+
+              <v-list-item-title class="text-wrap">{{ link.title }}</v-list-item-title>
+              <v-list-item-subtitle class="text-wrap">{{ link.subtitle }}</v-list-item-subtitle>
 
               <template #append>
                 <v-icon icon="mdi-chevron-right" />
@@ -106,16 +165,35 @@
 
 <script setup>
   import collage from '@/assets/Home - Tile - 1440p.png'
+  import yelpLogo from '@/assets/yelp_logo.png'
+  import yelpSmLogo from '@/assets/yelp_sm_logo.png'
+
+  // Update these by hand from the Yelp page when they change
+  const yelp = {
+    rating: 4,
+    reviews: 171,
+    href: 'https://www.yelp.com/biz/tamura-super-market-waianae-2',
+  }
 
   const quickLinks = [
     { title: 'Weekly Savings', subtitle: 'This Week\'s Specials', icon: 'mdi-cart-outline', href: '#/savings' },
     { title: 'Ohana Rewards', subtitle: 'Shop • Earn • Save', icon: 'mdi-account-group-outline', href: '#/rewards' },
     { title: 'Deli/Catering', subtitle: 'Fresh Made Daily', icon: 'mdi-silverware-fork-knife', href: '#/deli' },
+    { title: 'Yelp', yelp: true },
     { title: 'Contact Us', subtitle: 'Questions & Orders', icon: 'mdi-phone-outline', href: '#/contact' },
   ]
 </script>
 
 <style scoped>
+.home__yelp {
+  display: block;
+  width: 30px;
+  height: 30px;
+  background-color: rgb(var(--v-theme-primary));
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
 .hero {
   min-height: 600px;
   overflow: hidden;

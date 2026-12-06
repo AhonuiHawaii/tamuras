@@ -21,7 +21,13 @@
       Pricing is available through these dates ONLY. Shop while supplies last.
     </p>
 
-    <v-card class="pa-6 text-center" color="teal-lighten-5" rounded="xl" variant="flat">
+    <v-card
+      border="primary thin"
+      class="pa-6 text-center border-opacity-100"
+      color="surface-variant"
+      rounded="xl"
+      variant="flat"
+    >
       <div class="text-title-large font-weight-bold text-teal-darken-4">New Weekly AD Available</div>
       <div class="text-headline-medium font-weight-bold text-teal-darken-4 my-2">{{ adDates }}</div>
 

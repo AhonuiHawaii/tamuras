@@ -17,7 +17,8 @@
       <v-expansion-panel
         v-for="policy in policies"
         :key="policy.title"
-        bg-color="teal-lighten-5"
+        bg-color="surface-variant"
+        class="border border-primary border-opacity-100"
         elevation="0"
         rounded="lg"
       >
